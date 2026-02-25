@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qmcli"
+version = "0.1.0"
+description = "A command line interface for the advanced practical course in quantum mechanics"
+authors = [
+    {name="Armin Penz (benzamin)"},
+    {name="Josef M. Gallmetzer"}
+]
+
+dependencies = [
+    "numpy",
+    "scipy",
+    "tqdm",
+    "pqanalysis",
+]
+
+[project.scripts]
+# extract_h2 = "qmcli.cli.extract_h2:main"
+extract_co2 = "qmcli.cli.extract_co2:main"
+msd = "qmcli.cli.msd:main"
+vacf = "qmcli.cli.vacf:main"
+rdf_zif8 = "qmcli.cli.rdf_zif8:main"
+average_V = "qmcli.cli.average_V:main"
+average_a = "qmcli.cli.average_a:main"
+linearfit = "qmcli.cli.linearfit:main"
+integration = "qmcli.cli.integration:main"
+
+[tool.setuptools.packages.find]
+exclude = ["data"]
